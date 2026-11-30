@@ -9,10 +9,10 @@ This configuration file shows five concepts at once:
 -->
 <autofac defaultAssembly="Autofac.Configuration.Specification.Test">
     <components name="0">
-        <type>Autofac.Configuration.Specification.Test.Core.ComponentRegistrarFixture+SimpleComponent</type>
+        <type>Autofac.Configuration.Specification.Test.Core.ComponentConfigurationTests+SimpleComponent</type>
         <instanceScope>single-instance</instanceScope>
         <services name="0" type="System.Object, mscorlib" />
-        <services name="1" type="Autofac.Configuration.Specification.Test.Core.ComponentRegistrarFixture+ITestComponent" />
+        <services name="1" type="Autofac.Configuration.Specification.Test.Core.ComponentConfigurationTests+ITestComponent" />
         <parameters>
             <input>1.234</input>
         </parameters>

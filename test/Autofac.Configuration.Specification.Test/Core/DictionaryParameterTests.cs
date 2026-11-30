@@ -5,7 +5,7 @@ using System.Collections;
 
 namespace Autofac.Configuration.Specification.Test.Core;
 
-public class ConfigurationExtensions_DictionaryParametersFixture
+public class DictionaryParameterTests
 {
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
     private class A

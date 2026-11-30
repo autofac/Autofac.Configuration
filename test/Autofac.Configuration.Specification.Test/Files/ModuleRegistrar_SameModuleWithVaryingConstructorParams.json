@@ -5,14 +5,14 @@
       "parameters": {
         "aBool": "true"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ModuleWithMultipleValidConstructors"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ModuleWithMultipleValidConstructors"
     },
     {
       "parameters": {
         "aBool": "true",
         "input": "3.14"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ModuleWithMultipleValidConstructors"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ModuleWithMultipleValidConstructors"
     },
     {
       "parameters": {
@@ -20,7 +20,7 @@
         "input": "3.1415",
         "message": "Third"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ModuleWithMultipleValidConstructors"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ModuleWithMultipleValidConstructors"
     },
     {
       "parameters": {
@@ -28,7 +28,7 @@
         "y": "3.1415",
         "z": "Third"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ModuleWithMultipleValidConstructors"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ModuleWithMultipleValidConstructors"
     }
   ]
 }

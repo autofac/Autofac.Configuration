@@ -10,7 +10,7 @@
           ]
         }
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexParameterTypeModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleComplexTypeTests+ComplexParameterTypeModule"
     },
     {
       "properties": {
@@ -21,7 +21,7 @@
           ]
         }
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexPropertyTypeModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleComplexTypeTests+ComplexPropertyTypeModule"
     }
   ]
 }

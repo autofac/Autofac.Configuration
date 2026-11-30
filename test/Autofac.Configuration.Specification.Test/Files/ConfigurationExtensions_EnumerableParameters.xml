@@ -1,34 +1,34 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <autofac defaultAssembly="Autofac.Configuration.Specification.Test">
     <components name="0">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+A</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+A</type>
         <properties>
             <List name="0">Val1</List>
             <List name="1">Val2</List>
         </properties>
     </components>
     <components name="1">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+B</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+B</type>
         <properties>
             <List name="0">1.234</List>
             <List name="1">2.345</List>
         </properties>
     </components>
     <components name="2">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+C</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+C</type>
         <properties>
             <List name="0">1.234</List>
             <List name="1">2.345</List>
         </properties>
     </components>
     <components name="3">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+D</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+D</type>
         <properties>
             <Num>123.456</Num>
         </properties>
     </components>
     <components name="4">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+E</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+E</type>
         <parameters>
             <List name="0">1.234</List>
             <List name="1">2.345</List>
@@ -45,49 +45,49 @@
         </components>
         -->
     <components name="6">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+G</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+G</type>
         <properties>
             <Enumerable name="0">Val1</Enumerable>
             <Enumerable name="1">Val2</Enumerable>
         </properties>
     </components>
     <components name="7">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+H</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+H</type>
         <properties>
             <Enumerable name="0">1.234</Enumerable>
             <Enumerable name="1">2.345</Enumerable>
         </properties>
     </components>
     <components name="8">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+I</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+I</type>
         <properties>
             <Collection name="0">1.234</Collection>
             <Collection name="1">2.345</Collection>
         </properties>
     </components>
     <components name="9">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+J</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+J</type>
         <parameters>
             <list name="0">Val1</list>
             <list name="1">Val2</list>
         </parameters>
     </components>
     <components name="10">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+K</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+K</type>
         <parameters>
             <list name="0">Val1</list>
             <list name="1">Val2</list>
         </parameters>
     </components>
     <components name="11">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+L</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+L</type>
         <parameters>
             <list name="0">Val1</list>
             <list name="1">Val2</list>
         </parameters>
     </components>
     <components name="12">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_EnumerableParametersFixture+M</type>
+        <type>Autofac.Configuration.Specification.Test.Core.EnumerableParameterTests+M</type>
         <parameters>
             <list name="0">Val1</list>
             <list>Val2</list> <!-- no name -->

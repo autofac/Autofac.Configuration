@@ -5,13 +5,13 @@
       "parameters": {
         "message": "First"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ParameterizedModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ParameterizedModule"
     },
     {
       "parameters": {
         "message": "Second"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ParameterizedModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ParameterizedModule"
     }
   ]
 }

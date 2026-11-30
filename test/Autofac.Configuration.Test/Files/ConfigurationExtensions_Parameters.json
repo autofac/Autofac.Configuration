@@ -13,7 +13,7 @@
           "b": 2.345
         }
       },
-      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsFixture+HasDictionaryProperty"
+      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsTests+HasDictionaryProperty"
     },
     {
       "parameters": {
@@ -22,7 +22,7 @@
           "b"
         ]
       },
-      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsFixture+HasEnumerableParameter"
+      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsTests+HasEnumerableParameter"
     },
     {
       "properties": {
@@ -37,7 +37,7 @@
           2.345
         ]
       },
-      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsFixture+HasEnumerableProperty"
+      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsTests+HasEnumerableProperty"
     },
     {
       "parameters": {
@@ -48,7 +48,7 @@
         "text": "text",
         "url": "http://localhost"
       },
-      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsFixture+HasSimpleParametersAndProperties"
+      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsTests+HasSimpleParametersAndProperties"
     },
     {
       "parameters": {
@@ -57,7 +57,7 @@
       "properties": {
         "Property": 2.345
       },
-      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsFixture+HasConvertibleParametersAndProperties"
+      "type": "Autofac.Configuration.Test.Core.ConfigurationExtensionsTests+HasConvertibleParametersAndProperties"
     }
   ],
   "defaultAssembly": "Autofac.Configuration.Test"

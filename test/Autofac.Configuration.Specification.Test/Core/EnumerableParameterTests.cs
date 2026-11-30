@@ -6,7 +6,7 @@ using System.Globalization;
 
 namespace Autofac.Configuration.Specification.Test.Core;
 
-public class ConfigurationExtensions_EnumerableParametersFixture
+public class EnumerableParameterTests
 {
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
     private class A

@@ -8,10 +8,10 @@ using Autofac.Configuration.Util;
 
 namespace Autofac.Configuration.Test.Util;
 
-public class TypeManipulationFixture
+public class TypeManipulationTests
 {
     [Fact]
-    public void ChangeToCompatibleType_LooksForTryParseMethod()
+    public void ChangeToCompatibleType_TryParseMethod()
     {
         var address = "127.0.0.1";
         var value = TypeManipulation.ChangeToCompatibleType(address, typeof(IPAddress));
@@ -19,7 +19,7 @@ public class TypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleType_UsesTypeConverterOnParameter()
+    public void ChangeToCompatibleType_TypeConverterOnParameter()
     {
         var ctor = typeof(HasTypeConverterAttributes).GetConstructor(new Type[] { typeof(Convertible) });
         var member = ctor!.GetParameters()[0];
@@ -29,7 +29,7 @@ public class TypeManipulationFixture
     }
 
     [Fact]
-    public void ChangeToCompatibleType_UsesTypeConverterOnProperty()
+    public void ChangeToCompatibleType_TypeConverterOnProperty()
     {
         var member = typeof(HasTypeConverterAttributes).GetProperty("Property");
         var actual = TypeManipulation.ChangeToCompatibleType("25", typeof(Convertible), member!) as Convertible;
@@ -60,7 +60,7 @@ public class TypeManipulationFixture
 
     [Theory]
     [MemberData(nameof(ParsingCultures))]
-    public void ChangeToCompatibleType_UsesInvariantCulture(CultureInfo culture)
+    public void ChangeToCompatibleType_ParsingCultures(CultureInfo culture)
     {
         TestCulture.With(
             culture,

@@ -3,10 +3,10 @@
 
 namespace Autofac.Configuration.Specification.Test.Core;
 
-public class ModuleConfiguration_ComplexTypeFixture
+public class ModuleComplexTypeTests
 {
     [Fact]
-    public void RegisterConfiguredModules_ComplexParameterType()
+    public void ComplexParameterType()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ModuleConfiguration_ComplexType.json");
         var container = builder.Build();
@@ -19,7 +19,7 @@ public class ModuleConfiguration_ComplexTypeFixture
     }
 
     [Fact]
-    public void RegisterConfiguredModules_ComplexPropertyType()
+    public void ComplexPropertyType()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ModuleConfiguration_ComplexType.json");
         var container = builder.Build();

@@ -1,49 +1,49 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <autofac defaultAssembly="Autofac.Configuration.Specification.Test">
     <components name="0">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+A</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+A</type>
         <properties>
             <Dictionary name="Key1">Val1</Dictionary>
             <Dictionary name="Key2">Val2</Dictionary>
         </properties>
     </components>
     <components name="1">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+B</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+B</type>
         <parameters>
             <dictionary name="Key1">Val1</dictionary>
             <dictionary name="Key2">Val2</dictionary>
         </parameters>
     </components>
     <components name="2">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+C</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+C</type>
         <properties>
             <Dictionary name="Key1">Val1</Dictionary>
             <Dictionary name="Key2">Val2</Dictionary>
         </properties>
     </components>
     <components name="3">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+D</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+D</type>
         <properties>
             <Dictionary name="Key1">Val1</Dictionary>
             <Dictionary name="Key2">Val2</Dictionary>
         </properties>
     </components>
     <components name="4">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+E</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+E</type>
         <properties>
             <Dictionary name="0">Val1</Dictionary>
             <Dictionary name="1">Val2</Dictionary>
         </properties>
     </components>
     <components name="5">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+F</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+F</type>
         <properties>
             <Dictionary name="Key1">1</Dictionary>
             <Dictionary name="Key2">2</Dictionary>
         </properties>
     </components>
     <components name="6">
-        <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+G</type>
+        <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+G</type>
         <properties>
             <Dictionary name="0">Val0</Dictionary>
             <Dictionary name="5">Val1</Dictionary>
@@ -54,7 +54,7 @@
         Microsoft.Extensions.Configuration ignores empty elements so you
         don't know the difference between null and empty.
         <components name="6">
-            <type>Autofac.Configuration.Specification.Test.Core.ConfigurationExtensions_DictionaryParametersFixture+G</type>
+            <type>Autofac.Configuration.Specification.Test.Core.DictionaryParameterTests+G</type>
             <properties>
                 <Dictionary />
             </properties>

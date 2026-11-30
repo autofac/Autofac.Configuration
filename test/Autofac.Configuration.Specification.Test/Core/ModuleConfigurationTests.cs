@@ -5,10 +5,10 @@ using Autofac.Core.Activators.Reflection;
 
 namespace Autofac.Configuration.Specification.Test.Core;
 
-public class ModuleRegistrarFixture
+public class ModuleConfigurationTests
 {
     [Fact]
-    public void RegisterConfiguredModules_AllowsMultipleModulesOfSameTypeWithDifferentParameters()
+    public void AllowsMultipleModulesOfSameTypeWithDifferentParameters()
     {
         // Issue #271: Could not register more than one module with the same type but different parameters in XmlConfiguration.
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ModuleRegistrar_SameModuleRegisteredMultipleTimes.json");
@@ -22,7 +22,7 @@ public class ModuleRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredModules_ConstructsModulesUsingTheBestAvailableConstructor()
+    public void ConstructsModulesUsingTheBestAvailableConstructor()
     {
         // Issue #44: Loading new modules via ConfigurationRegistrar always constructs modules using the constructor with most parameters.
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ModuleRegistrar_SameModuleWithVaryingConstructorParams.json");
@@ -37,7 +37,7 @@ public class ModuleRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_ModuleWithNoPublicConstructor_ThrowsNoConstructorsFound()
+    public void ModuleWithNoPublicConstructorFailsBuild()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ModuleRegistrar_ModuleWithNoPublicConstructor.json");
         Assert.Throws<NoConstructorsFoundException>(() => builder.Build());

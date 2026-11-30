@@ -5,7 +5,7 @@
       "parameters": {
         "message": "First"
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ProtectedModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfigurationTests+ProtectedModule"
     }
   ]
 }

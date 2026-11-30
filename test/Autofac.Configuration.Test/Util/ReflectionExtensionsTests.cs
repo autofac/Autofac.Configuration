@@ -1,15 +1,14 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-using System.Reflection;
 using Autofac.Configuration.Util;
 
 namespace Autofac.Configuration.Test.Util;
 
-public class ReflectionExtensionsFixture
+public class ReflectionExtensionsTests
 {
     [Fact]
-    public void TryGetDeclaringProperty_FindsPropertyFromSetterParameter()
+    public void TryGetDeclaringProperty_SetterParameter()
     {
         var expected = typeof(HasProperty).GetProperty("Property");
         var setter = expected!.GetSetMethod();
@@ -19,7 +18,7 @@ public class ReflectionExtensionsFixture
     }
 
     [Fact]
-    public void TryGetDeclaringProperty_FailsToFindProperty()
+    public void TryGetDeclaringProperty_NonSetterParameter()
     {
         var valueParameter = typeof(HasProperty).GetMethod("NotSetter")!.GetParameters()[0];
         Assert.False(valueParameter.TryGetDeclaringProperty(out var actual));

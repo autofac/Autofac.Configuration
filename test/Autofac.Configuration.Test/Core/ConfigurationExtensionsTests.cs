@@ -7,12 +7,11 @@ using System.Net;
 using System.Reflection;
 using Autofac.Configuration.Core;
 using Autofac.Configuration.Util;
-using Autofac.Core;
 using Microsoft.Extensions.Configuration;
 
 namespace Autofac.Configuration.Test.Core;
 
-public class ConfigurationExtensionsFixture
+public class ConfigurationExtensionsTests
 {
     [Theory]
     [InlineData(null)]
@@ -124,7 +123,7 @@ public class ConfigurationExtensionsFixture
     }
 
     [Fact]
-    public void GetParameters_ParameterConversionUsesTypeConverterAttribute()
+    public void GetParameters_TypeConverterAttribute()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
         var obj = container.Resolve<HasConvertibleParametersAndProperties>();
@@ -180,7 +179,7 @@ public class ConfigurationExtensionsFixture
     }
 
     [Fact]
-    public void GetProperties_DictionaryPropertyUsesTypeConverterAttribute()
+    public void GetProperties_DictionaryTypeConverterAttribute()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
         var obj = container.Resolve<HasDictionaryProperty>();
@@ -200,7 +199,7 @@ public class ConfigurationExtensionsFixture
     }
 
     [Fact]
-    public void GetProperties_ListConversionUsesTypeConverterAttribute()
+    public void GetProperties_ListTypeConverterAttribute()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
         var obj = container.Resolve<HasEnumerableProperty>();
@@ -254,7 +253,7 @@ public class ConfigurationExtensionsFixture
     }
 
     [Fact]
-    public void GetProperties_PropertyConversionUsesTypeConverterAttribute()
+    public void GetProperties_TypeConverterAttribute()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
         var obj = container.Resolve<HasConvertibleParametersAndProperties>();

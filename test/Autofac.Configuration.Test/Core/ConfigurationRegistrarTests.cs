@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Autofac.Configuration.Test.Core;
 
-public class ConfigurationRegistrarFixture
+public class ConfigurationRegistrarTests
 {
     [Fact]
     public void RegisterConfiguration_NullBuilder()

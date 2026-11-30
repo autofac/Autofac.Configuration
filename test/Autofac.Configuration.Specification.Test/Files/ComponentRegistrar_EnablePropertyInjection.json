@@ -2,7 +2,7 @@
   "components": [
     {
       "injectProperties": true,
-      "type": "Autofac.Configuration.Specification.Test.Core.ComponentRegistrarFixture+ComponentConsumer"
+      "type": "Autofac.Configuration.Specification.Test.Core.ComponentConfigurationTests+ComponentConsumer"
     }
   ],
   "defaultAssembly": "Autofac.Configuration.Specification.Test"

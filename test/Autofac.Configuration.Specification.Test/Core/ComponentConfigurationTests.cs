@@ -5,11 +5,11 @@ using Autofac.Core;
 
 namespace Autofac.Configuration.Specification.Test.Core;
 
-public class ComponentRegistrarFixture
+public class ComponentConfigurationTests
 {
     [Fact]
     [SuppressMessage("S1244", "S1244", Justification = "Exact equality is intentional for parsed configuration values.")]
-    public void RegisterConfiguredComponents_AllowsMultipleRegistrationsOfSameType()
+    public void AllowsMultipleRegistrationsOfSameType()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_SameTypeRegisteredMultipleTimes.json");
         var container = builder.Build();
@@ -22,7 +22,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_AutoActivationEnabledOnComponent()
+    public void AutoActivationEnabledOnComponent()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_EnableAutoActivation.json");
         var container = builder.Build();
@@ -31,7 +31,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_AutoActivationNotEnabledOnComponent()
+    public void AutoActivationNotEnabledOnComponent()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_EnableAutoActivation.json");
         var container = builder.Build();
@@ -40,7 +40,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_ConstructorInjection()
+    public void ConstructorInjection()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_SingletonWithTwoServices.xml");
         var container = builder.Build();
@@ -49,7 +49,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_ExternalOwnership()
+    public void ExternalOwnership()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_ExternalOwnership.json");
         var container = builder.Build();
@@ -58,7 +58,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_LifetimeScope_InstancePerDependency()
+    public void LifetimeScopeInstancePerDependency()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_InstancePerDependency.json");
         var container = builder.Build();
@@ -66,7 +66,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_LifetimeScope_Singleton()
+    public void LifetimeScopeSingleton()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_SingletonWithTwoServices.xml");
         var container = builder.Build();
@@ -74,7 +74,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_PropertyInjectionEnabledOnComponent()
+    public void PropertyInjectionEnabledOnComponent()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_EnablePropertyInjection.json");
         builder.RegisterType<SimpleComponent>().As<ITestComponent>();
@@ -88,7 +88,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_PropertyInjectionWithProvidedValues()
+    public void PropertyInjectionWithProvidedValues()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_SingletonWithTwoServices.xml");
         var container = builder.Build();
@@ -100,7 +100,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_RegistersMetadata()
+    public void RegistersMetadata()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithJson("ComponentRegistrar_ComponentWithMetadata.json");
         var container = builder.Build();
@@ -109,7 +109,7 @@ public class ComponentRegistrarFixture
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_SingleComponentWithTwoServices()
+    public void SingleComponentWithTwoServices()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_SingletonWithTwoServices.xml");
         var container = builder.Build();

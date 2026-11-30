@@ -139,7 +139,7 @@ public class ModuleRegistrarTests
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_MetadataMissingName_ThrowsInvalidOperation()
+    public void RegisterConfiguredModules_ModulesMissingName()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ModuleRegistrar_ModulesMissingName.xml");
         var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());

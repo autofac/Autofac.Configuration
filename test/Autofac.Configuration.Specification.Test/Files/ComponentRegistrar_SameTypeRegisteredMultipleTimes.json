@@ -4,13 +4,13 @@
       "parameters": {
         "input": 5.123
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ComponentRegistrarFixture+SimpleComponent"
+      "type": "Autofac.Configuration.Specification.Test.Core.ComponentConfigurationTests+SimpleComponent"
     },
     {
       "parameters": {
         "input": 10.234
       },
-      "type": "Autofac.Configuration.Specification.Test.Core.ComponentRegistrarFixture+SimpleComponent"
+      "type": "Autofac.Configuration.Specification.Test.Core.ComponentConfigurationTests+SimpleComponent"
     }
   ],
   "defaultAssembly": "Autofac.Configuration.Specification.Test"
