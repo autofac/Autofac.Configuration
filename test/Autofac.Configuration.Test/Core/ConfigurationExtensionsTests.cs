@@ -122,15 +122,6 @@ public class ConfigurationExtensionsTests
         Assert.Throws<ArgumentNullException>(() => config.GetParameters(null!).ToList());
     }
 
-    [Fact]
-    public void GetParameters_TypeConverterAttribute()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
-        var obj = container.Resolve<HasConvertibleParametersAndProperties>();
-        Assert.NotNull(obj.Parameter);
-        Assert.Equal(1.234, obj.Parameter.Value);
-    }
-
     [Theory]
     [MemberData(nameof(GetParameters_SimpleParameters_Source))]
     public void GetParameters_SimpleParameters(string parameterName, object expectedValue)
@@ -143,6 +134,15 @@ public class ConfigurationExtensionsTests
         Assert.NotNull(parameter);
         Assert.NotNull(provider);
         Assert.Equal(expectedValue, provider());
+    }
+
+    [Fact]
+    public void GetParameters_TypeConverterAttribute()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
+        var obj = container.Resolve<HasConvertibleParametersAndProperties>();
+        Assert.NotNull(obj.Parameter);
+        Assert.Equal(1.234, obj.Parameter.Value);
     }
 
     [Fact]
@@ -199,18 +199,6 @@ public class ConfigurationExtensionsTests
     }
 
     [Fact]
-    public void GetProperties_ListTypeConverterAttribute()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
-        var obj = container.Resolve<HasEnumerableProperty>();
-        Assert.NotNull(obj.Convertible);
-        var convertible = obj.Convertible.ToArray();
-        Assert.Equal(2, convertible.Length);
-        Assert.Equal(1.234, convertible[0].Value);
-        Assert.Equal(2.345, convertible[1].Value);
-    }
-
-    [Fact]
     public void GetProperties_ListPropertyEmpty()
     {
         var config = EmbeddedConfiguration.LoadJson("ConfigurationExtensions_Parameters.json");
@@ -240,6 +228,18 @@ public class ConfigurationExtensionsTests
     }
 
     [Fact]
+    public void GetProperties_ListTypeConverterAttribute()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
+        var obj = container.Resolve<HasEnumerableProperty>();
+        Assert.NotNull(obj.Convertible);
+        var convertible = obj.Convertible.ToArray();
+        Assert.Equal(2, convertible.Length);
+        Assert.Equal(1.234, convertible[0].Value);
+        Assert.Equal(2.345, convertible[1].Value);
+    }
+
+    [Fact]
     public void GetProperties_NullConfiguration()
     {
         Assert.Throws<ArgumentNullException>(() => ((IConfiguration)null!).GetProperties("parameters").ToList());
@@ -250,15 +250,6 @@ public class ConfigurationExtensionsTests
     {
         var config = EmbeddedConfiguration.LoadJson("ConfigurationExtensions_Parameters.json");
         Assert.Throws<ArgumentNullException>(() => config.GetProperties(null!).ToList());
-    }
-
-    [Fact]
-    public void GetProperties_TypeConverterAttribute()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
-        var obj = container.Resolve<HasConvertibleParametersAndProperties>();
-        Assert.NotNull(obj.Property);
-        Assert.Equal(2.345, obj.Property.Value);
     }
 
     [Theory]
@@ -273,6 +264,15 @@ public class ConfigurationExtensionsTests
         Assert.NotNull(parameter);
         Assert.NotNull(provider);
         Assert.Equal(expectedValue, provider());
+    }
+
+    [Fact]
+    public void GetProperties_TypeConverterAttribute()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithJson("ConfigurationExtensions_Parameters.json").Build();
+        var obj = container.Resolve<HasConvertibleParametersAndProperties>();
+        Assert.NotNull(obj.Property);
+        Assert.Equal(2.345, obj.Property.Value);
     }
 
     public static IEnumerable<object[]> GetParameters_SimpleParameters_Source()

@@ -14,17 +14,17 @@ public class DictionaryParameterTests
     }
 
     [Fact]
-    public void InjectsDictionaryProperty()
+    public void ConvertsDictionaryValue()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
 
-        var poco = container.Resolve<A>();
+        var poco = container.Resolve<F>();
 
         Assert.True(poco.Dictionary.Count == 2);
         Assert.True(poco.Dictionary.ContainsKey("Key1"));
         Assert.True(poco.Dictionary.ContainsKey("Key2"));
-        Assert.Equal("Val1", poco.Dictionary["Key1"]);
-        Assert.Equal("Val2", poco.Dictionary["Key2"]);
+        Assert.Equal(1, poco.Dictionary["Key1"]);
+        Assert.Equal(2, poco.Dictionary["Key2"]);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
@@ -42,6 +42,26 @@ public class DictionaryParameterTests
     }
 
     [Fact]
+    public void InjectsConcreteDictionary()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
+
+        var poco = container.Resolve<D>();
+
+        Assert.True(poco.Dictionary.Count == 2);
+        Assert.True(poco.Dictionary.ContainsKey("Key1"));
+        Assert.True(poco.Dictionary.ContainsKey("Key2"));
+        Assert.Equal("Val1", poco.Dictionary["Key1"]);
+        Assert.Equal("Val2", poco.Dictionary["Key2"]);
+    }
+
+    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
+    private class C
+    {
+        public IDictionary Dictionary { get; set; } = null!;
+    }
+
+    [Fact]
     public void InjectsDictionaryParameter()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
@@ -56,9 +76,29 @@ public class DictionaryParameterTests
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class C
+    private class D
     {
-        public IDictionary Dictionary { get; set; } = null!;
+        public Dictionary<string, string> Dictionary { get; set; } = null!;
+    }
+
+    [Fact]
+    public void InjectsDictionaryProperty()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
+
+        var poco = container.Resolve<A>();
+
+        Assert.True(poco.Dictionary.Count == 2);
+        Assert.True(poco.Dictionary.ContainsKey("Key1"));
+        Assert.True(poco.Dictionary.ContainsKey("Key2"));
+        Assert.Equal("Val1", poco.Dictionary["Key1"]);
+        Assert.Equal("Val2", poco.Dictionary["Key2"]);
+    }
+
+    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
+    private class E
+    {
+        public IDictionary<int, string> Dictionary { get; set; } = null!;
     }
 
     [Fact]
@@ -76,29 +116,9 @@ public class DictionaryParameterTests
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class D
+    private class F
     {
-        public Dictionary<string, string> Dictionary { get; set; } = null!;
-    }
-
-    [Fact]
-    public void InjectsConcreteDictionary()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
-
-        var poco = container.Resolve<D>();
-
-        Assert.True(poco.Dictionary.Count == 2);
-        Assert.True(poco.Dictionary.ContainsKey("Key1"));
-        Assert.True(poco.Dictionary.ContainsKey("Key2"));
-        Assert.Equal("Val1", poco.Dictionary["Key1"]);
-        Assert.Equal("Val2", poco.Dictionary["Key2"]);
-    }
-
-    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class E
-    {
-        public IDictionary<int, string> Dictionary { get; set; } = null!;
+        public IDictionary<string, int> Dictionary { get; set; } = null!;
     }
 
     [Fact]
@@ -113,26 +133,6 @@ public class DictionaryParameterTests
         Assert.True(poco.Dictionary.ContainsKey(1));
         Assert.Equal("Val1", poco.Dictionary[0]);
         Assert.Equal("Val2", poco.Dictionary[1]);
-    }
-
-    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class F
-    {
-        public IDictionary<string, int> Dictionary { get; set; } = null!;
-    }
-
-    [Fact]
-    public void ConvertsDictionaryValue()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_DictionaryParameters.xml").Build();
-
-        var poco = container.Resolve<F>();
-
-        Assert.True(poco.Dictionary.Count == 2);
-        Assert.True(poco.Dictionary.ContainsKey("Key1"));
-        Assert.True(poco.Dictionary.ContainsKey("Key2"));
-        Assert.Equal(1, poco.Dictionary["Key1"]);
-        Assert.Equal(2, poco.Dictionary["Key2"]);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]

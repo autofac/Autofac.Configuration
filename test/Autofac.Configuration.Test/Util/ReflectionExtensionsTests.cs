@@ -8,6 +8,14 @@ namespace Autofac.Configuration.Test.Util;
 public class ReflectionExtensionsTests
 {
     [Fact]
+    public void TryGetDeclaringProperty_NonSetterParameter()
+    {
+        var valueParameter = typeof(HasProperty).GetMethod("NotSetter")!.GetParameters()[0];
+        Assert.False(valueParameter.TryGetDeclaringProperty(out var actual));
+        Assert.Null(actual);
+    }
+
+    [Fact]
     public void TryGetDeclaringProperty_SetterParameter()
     {
         var expected = typeof(HasProperty).GetProperty("Property");
@@ -15,14 +23,6 @@ public class ReflectionExtensionsTests
         var valueParameter = setter!.GetParameters()[0];
         Assert.True(valueParameter.TryGetDeclaringProperty(out var actual));
         Assert.Equal(expected, actual);
-    }
-
-    [Fact]
-    public void TryGetDeclaringProperty_NonSetterParameter()
-    {
-        var valueParameter = typeof(HasProperty).GetMethod("NotSetter")!.GetParameters()[0];
-        Assert.False(valueParameter.TryGetDeclaringProperty(out var actual));
-        Assert.Null(actual);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]

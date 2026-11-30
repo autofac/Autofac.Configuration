@@ -11,6 +11,40 @@ namespace Autofac.Configuration.Test.Util;
 public class TypeManipulationTests
 {
     [Fact]
+    public void ChangeToCompatibleType_NoConversionNeeded()
+    {
+        var actual = TypeManipulation.ChangeToCompatibleType(15, typeof(int));
+        Assert.Equal(15, actual);
+    }
+
+    [Fact]
+    public void ChangeToCompatibleType_NullReferenceType()
+    {
+        var actual = TypeManipulation.ChangeToCompatibleType(null, typeof(string));
+        Assert.Null(actual);
+    }
+
+    [Fact]
+    public void ChangeToCompatibleType_NullValueType()
+    {
+        var actual = TypeManipulation.ChangeToCompatibleType(null, typeof(int));
+        Assert.Equal(0, actual);
+    }
+
+    [Theory]
+    [MemberData(nameof(ParsingCultures))]
+    public void ChangeToCompatibleType_ParsingCultures(CultureInfo culture)
+    {
+        TestCulture.With(
+            culture,
+            () =>
+            {
+                var actual = TypeManipulation.ChangeToCompatibleType("123.456", typeof(double));
+                Assert.Equal(123.456, actual);
+            });
+    }
+
+    [Fact]
     public void ChangeToCompatibleType_TryParseMethod()
     {
         var address = "127.0.0.1";
@@ -35,40 +69,6 @@ public class TypeManipulationTests
         var actual = TypeManipulation.ChangeToCompatibleType("25", typeof(Convertible), member!) as Convertible;
         Assert.NotNull(actual);
         Assert.Equal(25, actual.Value);
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_NullReferenceType()
-    {
-        var actual = TypeManipulation.ChangeToCompatibleType(null, typeof(string));
-        Assert.Null(actual);
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_NullValueType()
-    {
-        var actual = TypeManipulation.ChangeToCompatibleType(null, typeof(int));
-        Assert.Equal(0, actual);
-    }
-
-    [Fact]
-    public void ChangeToCompatibleType_NoConversionNeeded()
-    {
-        var actual = TypeManipulation.ChangeToCompatibleType(15, typeof(int));
-        Assert.Equal(15, actual);
-    }
-
-    [Theory]
-    [MemberData(nameof(ParsingCultures))]
-    public void ChangeToCompatibleType_ParsingCultures(CultureInfo culture)
-    {
-        TestCulture.With(
-            culture,
-            () =>
-            {
-                var actual = TypeManipulation.ChangeToCompatibleType("123.456", typeof(double));
-                Assert.Equal(123.456, actual);
-            });
     }
 
     public static IEnumerable<object[]> ParsingCultures()

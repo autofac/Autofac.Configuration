@@ -54,6 +54,22 @@ public class ComponentRegistrarTests
     }
 
     [Fact]
+    public void RegisterConfiguredComponents_ComponentsMissingName()
+    {
+        var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_ComponentsMissingName.xml");
+        var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());
+        Assert.Equal("The 'components' collection should be ordinal (like an array) with items that have numeric names to indicate the index in the collection. 'components' didn't have a numeric name so couldn't be parsed. Check https://autofac.readthedocs.io/en/latest/configuration/xml.html for configuration examples.", exception.Message);
+    }
+
+    [Fact]
+    public void RegisterConfiguredComponents_MetadataMissingName()
+    {
+        var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_MetadataMissingName.xml");
+        var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());
+        Assert.Equal("The 'metadata' collection should be ordinal (like an array) with items that have numeric names to indicate the index in the collection. 'components:0:metadata' didn't have a numeric name so couldn't be parsed. Check https://autofac.readthedocs.io/en/latest/configuration/xml.html for configuration examples.", exception.Message);
+    }
+
+    [Fact]
     public void RegisterConfiguredComponents_NullConfiguration()
     {
         var registrar = new ComponentRegistrar();
@@ -70,26 +86,10 @@ public class ComponentRegistrarTests
     }
 
     [Fact]
-    public void RegisterConfiguredComponents_ComponentsMissingName()
-    {
-        var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_ComponentsMissingName.xml");
-        var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());
-        Assert.Equal("The 'components' collection should be ordinal (like an array) with items that have numeric names to indicate the index in the collection. 'components' didn't have a numeric name so couldn't be parsed. Check https://autofac.readthedocs.io/en/latest/configuration/xml.html for configuration examples.", exception.Message);
-    }
-
-    [Fact]
     public void RegisterConfiguredComponents_ServicesMissingName()
     {
         var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_ServicesMissingName.xml");
         var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());
         Assert.Equal("The 'services' collection should be ordinal (like an array) with items that have numeric names to indicate the index in the collection. 'components:0:services' didn't have a numeric name so couldn't be parsed. Check https://autofac.readthedocs.io/en/latest/configuration/xml.html for configuration examples.", exception.Message);
-    }
-
-    [Fact]
-    public void RegisterConfiguredComponents_MetadataMissingName()
-    {
-        var builder = EmbeddedConfiguration.ConfigureContainerWithXml("ComponentRegistrar_MetadataMissingName.xml");
-        var exception = Assert.Throws<InvalidOperationException>(() => builder.Build());
-        Assert.Equal("The 'metadata' collection should be ordinal (like an array) with items that have numeric names to indicate the index in the collection. 'components:0:metadata' didn't have a numeric name so couldn't be parsed. Check https://autofac.readthedocs.io/en/latest/configuration/xml.html for configuration examples.", exception.Message);
     }
 }

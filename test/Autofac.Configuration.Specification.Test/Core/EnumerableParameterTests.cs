@@ -15,24 +15,6 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void PropertyStringListInjection()
-    {
-        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
-
-        var poco = container.Resolve<A>();
-
-        Assert.True(poco.List.Count == 2);
-        Assert.Equal("Val1", poco.List[0]);
-        Assert.Equal("Val2", poco.List[1]);
-    }
-
-    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class B
-    {
-        public IList<double> List { get; set; } = null!;
-    }
-
-    [Fact]
     public void ConvertsTypeInList()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
@@ -45,9 +27,9 @@ public class EnumerableParameterTests
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class C
+    private class B
     {
-        public IList List { get; set; } = null!;
+        public IList<double> List { get; set; } = null!;
     }
 
     [Fact]
@@ -63,6 +45,24 @@ public class EnumerableParameterTests
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
+    private class C
+    {
+        public IList List { get; set; } = null!;
+    }
+
+    [Fact]
+    public void InjectsConstructorParameter()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
+
+        var poco = container.Resolve<E>();
+
+        Assert.True(poco.List.Count == 2);
+        Assert.Equal(1.234, poco.List[0]);
+        Assert.Equal(2.345, poco.List[1]);
+    }
+
+    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
     private class D
     {
         public double Num
@@ -72,13 +72,16 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void InjectsSingleValueWithConversion()
+    public void InjectsGenericCollection()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<D>();
+        var poco = container.Resolve<I>();
 
-        Assert.Equal(123.456, poco.Num);
+        Assert.NotNull(poco.Collection);
+        Assert.True(poco.Collection.Count == 2);
+        Assert.Equal(1.234, poco.Collection.First());
+        Assert.Equal(2.345, poco.Collection.Last());
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
@@ -96,41 +99,17 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void InjectsConstructorParameter()
+    public void InjectsGenericIEnumerable()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<E>();
+        var poco = container.Resolve<H>();
 
-        Assert.True(poco.List.Count == 2);
-        Assert.Equal(1.234, poco.List[0]);
-        Assert.Equal(2.345, poco.List[1]);
-    }
-
-    [Theory]
-    [MemberData(nameof(ParsingCultures))]
-    public void TypeConversionsAreCaseInvariant(CultureInfo culture)
-    {
-        // Issue #26 - parsing needs to be InvariantCulture or config fails
-        // when it's moved from machine to machine.
-        TestCulture.With(
-            culture,
-            () =>
-            {
-                var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
-
-                var poco = container.Resolve<E>();
-
-                Assert.True(poco.List.Count == 2);
-                Assert.Equal(1.234, poco.List[0]);
-                Assert.Equal(2.345, poco.List[1]);
-            });
-    }
-
-    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
-    private class G
-    {
-        public IEnumerable Enumerable { get; set; } = null!;
+        Assert.NotNull(poco.Enumerable);
+        var enumerable = poco.Enumerable.ToList();
+        Assert.True(enumerable.Count == 2);
+        Assert.Equal(1.234, enumerable[0]);
+        Assert.Equal(2.345, enumerable[1]);
     }
 
     [Fact]
@@ -148,23 +127,37 @@ public class EnumerableParameterTests
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
+    private class G
+    {
+        public IEnumerable Enumerable { get; set; } = null!;
+    }
+
+    [Fact]
+    public void InjectsSingleValueWithConversion()
+    {
+        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
+
+        var poco = container.Resolve<D>();
+
+        Assert.Equal(123.456, poco.Num);
+    }
+
+    [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
     private class H
     {
         public IEnumerable<double> Enumerable { get; set; } = null!;
     }
 
     [Fact]
-    public void InjectsGenericIEnumerable()
+    public void ParameterStringListInjection()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<H>();
+        var poco = container.Resolve<J>();
 
-        Assert.NotNull(poco.Enumerable);
-        var enumerable = poco.Enumerable.ToList();
-        Assert.True(enumerable.Count == 2);
-        Assert.Equal(1.234, enumerable[0]);
-        Assert.Equal(2.345, enumerable[1]);
+        Assert.True(poco.List.Count == 2);
+        Assert.Equal("Val1", poco.List[0]);
+        Assert.Equal("Val2", poco.List[1]);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
@@ -174,16 +167,15 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void InjectsGenericCollection()
+    public void ParameterStringListInjectionMultipleConstructors()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<I>();
+        var poco = container.Resolve<L>();
 
-        Assert.NotNull(poco.Collection);
-        Assert.True(poco.Collection.Count == 2);
-        Assert.Equal(1.234, poco.Collection.First());
-        Assert.Equal(2.345, poco.Collection.Last());
+        Assert.True(poco.List.Count == 2);
+        Assert.Equal("Val1", poco.List[0]);
+        Assert.Equal("Val2", poco.List[1]);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
@@ -201,11 +193,11 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void ParameterStringListInjection()
+    public void ParameterStringListInjectionOptionalParameter()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<J>();
+        var poco = container.Resolve<K>();
 
         Assert.True(poco.List.Count == 2);
         Assert.Equal("Val1", poco.List[0]);
@@ -226,16 +218,20 @@ public class EnumerableParameterTests
         }
     }
 
+    /// <summary>
+    /// A characterization test, not intended to express desired behavior, but to capture the current behavior.
+    /// </summary>
     [Fact]
-    public void ParameterStringListInjectionOptionalParameter()
+    public void ParameterStringListInjectionSecondElementHasNoName()
     {
-        var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
+        var container = EmbeddedConfiguration
+            .ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<K>();
+        var poco = container.Resolve<M>();
 
-        Assert.True(poco.List.Count == 2);
-        Assert.Equal("Val1", poco.List[0]);
-        Assert.Equal("Val2", poco.List[1]);
+        // Val2 is dropped from the configuration when it's parsed.
+        var item = Assert.Single(poco.List);
+        Assert.Equal("Val1", item);
     }
 
     [SuppressMessage("CA1812", "CA1812", Justification = "Class instantiated through configuration.")]
@@ -258,11 +254,11 @@ public class EnumerableParameterTests
     }
 
     [Fact]
-    public void ParameterStringListInjectionMultipleConstructors()
+    public void PropertyStringListInjection()
     {
         var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<L>();
+        var poco = container.Resolve<A>();
 
         Assert.True(poco.List.Count == 2);
         Assert.Equal("Val1", poco.List[0]);
@@ -280,20 +276,24 @@ public class EnumerableParameterTests
         }
     }
 
-    /// <summary>
-    /// A characterization test, not intended to express desired behavior, but to capture the current behavior.
-    /// </summary>
-    [Fact]
-    public void ParameterStringListInjectionSecondElementHasNoName()
+    [Theory]
+    [MemberData(nameof(ParsingCultures))]
+    public void TypeConversionsAreCaseInvariant(CultureInfo culture)
     {
-        var container = EmbeddedConfiguration
-            .ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
+        // Issue #26 - parsing needs to be InvariantCulture or config fails
+        // when it's moved from machine to machine.
+        TestCulture.With(
+            culture,
+            () =>
+            {
+                var container = EmbeddedConfiguration.ConfigureContainerWithXml("ConfigurationExtensions_EnumerableParameters.xml").Build();
 
-        var poco = container.Resolve<M>();
+                var poco = container.Resolve<E>();
 
-        // Val2 is dropped from the configuration when it's parsed.
-        var item = Assert.Single(poco.List);
-        Assert.Equal("Val1", item);
+                Assert.True(poco.List.Count == 2);
+                Assert.Equal(1.234, poco.List[0]);
+                Assert.Equal(2.345, poco.List[1]);
+            });
     }
 
     public static IEnumerable<object[]> ParsingCultures()
