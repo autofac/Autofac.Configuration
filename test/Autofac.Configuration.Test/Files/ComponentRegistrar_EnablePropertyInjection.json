@@ -1,9 +1,0 @@
-{
-  "components": [
-    {
-      "injectProperties": true,
-      "type": "Autofac.Configuration.Test.Core.ComponentRegistrarFixture+ComponentConsumer"
-    }
-  ],
-  "defaultAssembly": "Autofac.Configuration.Test"
-}

@@ -4,7 +4,7 @@
 using System.Collections;
 using System.Globalization;
 
-namespace Autofac.Configuration.Test.Core;
+namespace Autofac.Configuration.Specification.Test.Core;
 
 public class ConfigurationExtensions_EnumerableParametersFixture
 {

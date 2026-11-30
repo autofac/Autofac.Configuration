@@ -1,0 +1,17 @@
+{
+  "defaultAssembly": "Autofac.Configuration.Specification.Test",
+  "modules": [
+    {
+      "parameters": {
+        "message": "First"
+      },
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ParameterizedModule"
+    },
+    {
+      "parameters": {
+        "message": "Second"
+      },
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleRegistrarFixture+ParameterizedModule"
+    }
+  ]
+}

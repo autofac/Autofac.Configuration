@@ -3,7 +3,7 @@
 
 using Autofac.Core;
 
-namespace Autofac.Configuration.Test.Core;
+namespace Autofac.Configuration.Specification.Test.Core;
 
 public class ComponentRegistrarFixture
 {

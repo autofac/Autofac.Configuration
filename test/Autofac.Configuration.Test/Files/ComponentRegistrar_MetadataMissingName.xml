@@ -1,6 +1,6 @@
 ﻿<autofac defaultAssembly="Autofac.Configuration.Test">
     <components name="0">
-        <type>Autofac.Configuration.Test.Core.ComponentRegistrarFixture+SimpleComponent</type>
+        <type>Autofac.Configuration.Test.Core.ComponentRegistrarTests+SimpleComponent</type>
         <instanceScope>single-instance</instanceScope>
         <services name="0" type="System.Object, mscorlib" />
         <metadata>

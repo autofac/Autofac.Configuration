@@ -26,23 +26,10 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Files\ComponentRegistrar_ComponentsMissingName.xml" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_ComponentWithMetadata.json" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_EnableAutoActivation.json" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_EnablePropertyInjection.json" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_ExternalOwnership.json" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_InstancePerDependency.json" />
     <EmbeddedResource Include="Files\ComponentRegistrar_MetadataMissingName.xml" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_SameTypeRegisteredMultipleTimes.json" />
     <EmbeddedResource Include="Files\ComponentRegistrar_ServicesMissingName.xml" />
-    <EmbeddedResource Include="Files\ComponentRegistrar_SingletonWithTwoServices.xml" />
-    <EmbeddedResource Include="Files\ConfigurationExtensions_DictionaryParameters.xml" />
-    <EmbeddedResource Include="Files\ConfigurationExtensions_EnumerableParameters.xml" />
     <EmbeddedResource Include="Files\ConfigurationExtensions_Parameters.json" />
-    <EmbeddedResource Include="Files\ModuleConfiguration_ComplexType.json" />
     <EmbeddedResource Include="Files\ModuleRegistrar_ModulesMissingName.xml" />
-    <EmbeddedResource Include="Files\ModuleRegistrar_ModuleWithNoPublicConstructor.json" />
-    <EmbeddedResource Include="Files\ModuleRegistrar_SameModuleWithVaryingConstructorParams.json" />
-    <EmbeddedResource Include="Files\ModuleRegistrar_SameModuleRegisteredMultipleTimes.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="10.0.1">

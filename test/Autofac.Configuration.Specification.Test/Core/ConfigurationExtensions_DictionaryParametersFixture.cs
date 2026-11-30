@@ -3,7 +3,7 @@
 
 using System.Collections;
 
-namespace Autofac.Configuration.Test.Core;
+namespace Autofac.Configuration.Specification.Test.Core;
 
 public class ConfigurationExtensions_DictionaryParametersFixture
 {

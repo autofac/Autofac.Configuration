@@ -1,9 +1,0 @@
-{
-  "components": [
-    {
-      "ownership": "external",
-      "type": "Autofac.Configuration.Test.Core.ComponentRegistrarFixture+SimpleComponent"
-    }
-  ],
-  "defaultAssembly": "Autofac.Configuration.Test"
-}

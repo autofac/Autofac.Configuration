@@ -1,5 +1,5 @@
 {
-  "defaultAssembly": "Autofac.Configuration.Test",
+  "defaultAssembly": "Autofac.Configuration.Specification.Test",
   "modules": [
     {
       "parameters": {
@@ -10,7 +10,7 @@
           ]
         }
       },
-      "type": "Autofac.Configuration.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexParameterTypeModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexParameterTypeModule"
     },
     {
       "properties": {
@@ -21,7 +21,7 @@
           ]
         }
       },
-      "type": "Autofac.Configuration.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexPropertyTypeModule"
+      "type": "Autofac.Configuration.Specification.Test.Core.ModuleConfiguration_ComplexTypeFixture+ComplexPropertyTypeModule"
     }
   ]
 }
