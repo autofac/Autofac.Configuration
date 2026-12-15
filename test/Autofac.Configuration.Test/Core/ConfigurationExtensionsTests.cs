@@ -362,7 +362,7 @@ public class ConfigurationExtensionsTests
             var converter = new ConvertibleConverter();
             foreach (var item in castValue.Dictionary ?? new Dictionary<string, string>())
             {
-                dict[item.Key] = (Convertible)converter.ConvertFrom(item.Value)!;
+                dict[item.Key] = (Convertible)converter.ConvertFrom(context, culture, item.Value)!;
             }
 
             return dict;
@@ -393,7 +393,7 @@ public class ConfigurationExtensionsTests
             var converter = new ConvertibleConverter();
             foreach (var item in castValue.List ?? Array.Empty<string>())
             {
-                list.Add((Convertible)converter.ConvertFrom(item)!);
+                list.Add((Convertible)converter.ConvertFrom(context, culture, item)!);
             }
 
             return list;
